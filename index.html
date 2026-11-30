@@ -3,71 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b" id="meta-theme-color">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="HTML Studio">
+  <meta name="description" content="專業離線單檔 HTML5 / CSS3 / JavaScript 編輯與即時預覽工作室">
   <title>HTML Studio</title>
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181b24'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%2327272a' stroke-width='2'/%3E%3Cpath d='M24 22L13 32l11 10M40 22l11 10-11 10' fill='none' stroke='url(%23a)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M35 19l-6 26' fill='none' stroke='%23e4e4e7' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link id="apple-touch-icon" rel="apple-touch-icon">
+  <link id="pwa-manifest" rel="manifest">
   <style>
     :root {
-      --bg-app: #0d1117;
-      --bg-surface: #161b22;
-      --bg-elevated: #1f2631;
-      --bg-hover: #293241;
-      --border: #30363d;
-      --text-main: #e6edf3;
-      --text-muted: #8b949e;
-      --accent: #6366f1;
-      --accent-2: #22d3ee;
-      --accent-glow: rgba(99, 102, 241, 0.28);
-      --danger: #f43f5e;
+      --bg-app: #09090b;
+      --bg-surface: #111216;
+      --bg-elevated: #181a20;
+      --bg-hover: #22252e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text-main: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-subtle: rgba(59, 130, 246, 0.14);
+      --accent-border: rgba(59, 130, 246, 0.35);
       --success: #10b981;
-      --gutter-bg: #11161d;
-      --gutter-text: #545d68;
-      --selection: rgba(99, 102, 241, 0.32);
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      --radius: 10px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", Roboto, Helvetica, Arial, sans-serif;
-      --font-mono: "SF Mono", Menlo, Monaco, "Cascadia Code", Consolas, "Liberation Mono", "Courier New", monospace;
-      --editor-size: 14px;
-      --editor-lh: 1.6;
+      --success-subtle: rgba(16, 185, 129, 0.14);
+      --gutter-bg: #0c0d10;
+      --gutter-text: #52525b;
+      --selection: rgba(59, 130, 246, 0.28);
+      --preview-bg: #121318;
+      --preview-dot: rgba(255, 255, 255, 0.06);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", "PingFang HK", "Noto Sans TC", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+      --editor-size: 13.5px;
+      --editor-lh: 1.65;
       /* Syntax Dark */
-      --tok-tag: #ff7b72;
-      --tok-attr: #79c0ff;
-      --tok-str: #a5d6ff;
-      --tok-comm: #6e7681;
-      --tok-kw: #d2a8ff;
-      --tok-fn: #dcdcaa;
-      --tok-num: #ffa657;
-      --tok-prop: #7ee787;
-      --tok-punc: #8b949e;
-      --tok-builtin: #56d4dd;
+      --tok-tag: #f87171;
+      --tok-attr: #93c5fd;
+      --tok-str: #a5f3fc;
+      --tok-comm: #6b7280;
+      --tok-kw: #c4b5fd;
+      --tok-fn: #fde68a;
+      --tok-num: #fdba74;
+      --tok-prop: #86efac;
+      --tok-punc: #71717a;
+      --tok-builtin: #67e8f9;
     }
 
     html[data-theme="light"] {
-      --bg-app: #f0f4f8;
+      --bg-app: #f8fafc;
       --bg-surface: #ffffff;
-      --bg-elevated: #f6f8fa;
-      --bg-hover: #eaeef2;
-      --border: #d0d7de;
-      --text-main: #1f2328;
-      --text-muted: #656d76;
-      --accent: #4f46e5;
-      --accent-2: #0891b2;
-      --accent-glow: rgba(79, 70, 229, 0.18);
-      --gutter-bg: #f6f8fa;
-      --gutter-text: #8c959f;
-      --selection: rgba(79, 70, 229, 0.22);
-      --shadow: 0 12px 28px rgba(31, 35, 40, 0.12);
+      --bg-elevated: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-subtle: rgba(37, 99, 235, 0.1);
+      --accent-border: rgba(37, 99, 235, 0.32);
+      --success: #059669;
+      --success-subtle: rgba(5, 150, 105, 0.1);
+      --gutter-bg: #f8fafc;
+      --gutter-text: #94a3b8;
+      --selection: rgba(37, 99, 235, 0.18);
+      --preview-bg: #e2e8f0;
+      --preview-dot: rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
       /* Syntax Light */
-      --tok-tag: #cf222e;
-      --tok-attr: #0550ae;
-      --tok-str: #0a3069;
-      --tok-comm: #6e7781;
-      --tok-kw: #8250df;
-      --tok-fn: #953800;
-      --tok-num: #bc4c00;
-      --tok-prop: #116329;
-      --tok-punc: #57606a;
-      --tok-builtin: #0550ae;
+      --tok-tag: #be123c;
+      --tok-attr: #1d4ed8;
+      --tok-str: #0f766e;
+      --tok-comm: #94a3b8;
+      --tok-kw: #6d28d9;
+      --tok-fn: #b45309;
+      --tok-num: #c2410c;
+      --tok-prop: #15803d;
+      --tok-punc: #64748b;
+      --tok-builtin: #0369a1;
     }
 
     *, *::before, *::after {
@@ -85,6 +108,7 @@
       color: var(--text-main);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       touch-action: manipulation;
     }
 
@@ -99,18 +123,18 @@
       padding-right: env(safe-area-inset-right);
     }
 
-    /* Header Toolbar */
+    /* Top Header */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 10px;
+      min-height: 48px;
+      padding: 6px 14px;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
       z-index: 30;
-      flex-wrap: wrap;
     }
 
     .brand-group {
@@ -120,146 +144,91 @@
       min-width: 0;
     }
 
-    .logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 13px;
-      letter-spacing: -0.5px;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px var(--accent-glow);
-      user-select: none;
+      background: linear-gradient(145deg, #181b24, #09090b);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-icon svg {
+      width: 18px;
+      height: 18px;
     }
 
     .title-wrap {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 8px;
       min-width: 0;
     }
 
     .app-title {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.2;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       white-space: nowrap;
+      color: var(--text-main);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
     }
 
     .filename-input {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-muted);
-      font-size: 12px;
+      color: var(--text-secondary);
+      font-size: 12.5px;
       font-family: var(--font-mono);
-      padding: 1px 4px;
-      margin-left: -4px;
-      border-radius: 4px;
-      width: 150px;
-      max-width: 36vw;
+      padding: 3px 7px;
+      border-radius: var(--radius-sm);
+      width: 148px;
+      max-width: 32vw;
       outline: none;
       transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
 
-    .filename-input:hover, .filename-input:focus {
-      border-color: var(--border);
+    .filename-input:hover {
       background: var(--bg-elevated);
       color: var(--text-main);
     }
 
-    .toolbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+    .filename-input:focus {
+      border-color: var(--accent-border);
       background: var(--bg-elevated);
       color: var(--text-main);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.1s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
-      white-space: nowrap;
     }
 
-    .btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--text-muted);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #4f46e5);
-      border-color: transparent;
-      color: #fff;
-      box-shadow: 0 3px 10px var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #7477ff, var(--accent));
-      border-color: transparent;
-    }
-
-    .btn-accent {
-      background: rgba(34, 211, 238, 0.14);
-      border-color: rgba(34, 211, 238, 0.4);
-      color: var(--accent-2);
-    }
-
-    .btn-accent:hover {
-      background: rgba(34, 211, 238, 0.24);
-      border-color: var(--accent-2);
-    }
-
-    .btn-icon {
-      width: 34px;
-      padding: 0;
-    }
-
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    /* Segmented View Mode */
+    /* Segmented View Switcher */
     .segmented {
       display: inline-flex;
       background: var(--bg-app);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: var(--radius-md);
       padding: 2px;
       gap: 2px;
+      flex-shrink: 0;
     }
 
     .seg-btn {
-      height: 28px;
+      height: 26px;
       padding: 0 10px;
       border: none;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       background: transparent;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -267,10 +236,108 @@
       transition: background 0.15s, color 0.15s;
     }
 
+    .seg-btn:hover {
+      color: var(--text-main);
+    }
+
     .seg-btn.active {
       background: var(--bg-elevated);
       color: var(--text-main);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .seg-btn svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Toolbar Actions */
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: transparent;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      width: 30px;
+      padding: 0;
+    }
+
+    .btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    #btn-install {
+      display: none;
+      border-color: var(--accent-border);
+      background: var(--accent-subtle);
+      color: var(--accent);
+    }
+
+    #btn-install.visible {
+      display: inline-flex;
+    }
+
+    #btn-install:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
     }
 
     /* Dropdown Menu */
@@ -282,12 +349,12 @@
       position: absolute;
       top: calc(100% + 6px);
       right: 0;
-      min-width: 210px;
+      min-width: 224px;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 6px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 5px;
       display: none;
       flex-direction: column;
       gap: 2px;
@@ -296,7 +363,7 @@
 
     .dropdown.open .dropdown-menu {
       display: flex;
-      animation: popIn 0.14s ease-out;
+      animation: popIn 0.14s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes popIn {
@@ -308,14 +375,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 10px;
+      gap: 10px;
+      padding: 8px 10px;
       border: none;
       background: transparent;
       color: var(--text-main);
       font-family: inherit;
-      font-size: 13px;
-      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
       cursor: pointer;
       text-align: left;
     }
@@ -324,9 +392,22 @@
       background: var(--bg-hover);
     }
 
+    .menu-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-item-left svg {
+      width: 14px;
+      height: 14px;
+      color: var(--text-secondary);
+    }
+
     .menu-item small {
       color: var(--text-muted);
       font-size: 11px;
+      font-family: var(--font-mono);
     }
 
     /* Main Workspace */
@@ -354,7 +435,7 @@
 
     /* Resizer */
     .resizer {
-      width: 6px;
+      width: 5px;
       background: var(--border);
       cursor: col-resize;
       position: relative;
@@ -379,8 +460,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 6px 10px;
-      background: var(--bg-elevated);
+      height: 36px;
+      padding: 0 10px;
+      background: var(--bg-surface);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
       overflow-x: auto;
@@ -397,34 +479,47 @@
     }
 
     .mini-btn {
-      height: 26px;
+      height: 24px;
       padding: 0 8px;
-      border-radius: 6px;
+      border-radius: 5px;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-main);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       white-space: nowrap;
       user-select: none;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
     }
 
-    .mini-btn:hover { background: var(--bg-hover); }
+    .mini-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
     .mini-btn.active {
-      border-color: var(--accent);
-      color: var(--accent-2);
-      background: var(--accent-glow);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-subtle);
+    }
+
+    .mini-btn svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
     }
 
     .sym-btn {
       font-family: var(--font-mono);
-      min-width: 28px;
+      min-width: 26px;
       justify-content: center;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--text-main);
     }
 
     /* Syntax Highlighting Editor */
@@ -446,7 +541,8 @@
       font-family: var(--font-mono);
       font-size: var(--editor-size);
       line-height: var(--editor-lh);
-      padding: 14px 8px 40px 4px;
+      font-variant-numeric: tabular-nums;
+      padding: 14px 10px 40px 4px;
       text-align: right;
       user-select: none;
       overflow: hidden;
@@ -503,7 +599,7 @@
       z-index: 2;
       background: transparent;
       color: transparent;
-      caret-color: var(--accent-2);
+      caret-color: var(--accent);
       resize: none;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
@@ -516,7 +612,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Syntax Token Colors (Keep font-weight & style identical for pixel-perfect caret alignment) */
     .tok-tag { color: var(--tok-tag); }
     .tok-attr { color: var(--tok-attr); }
     .tok-str { color: var(--tok-str); }
@@ -533,13 +628,48 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 12px;
+      gap: 12px;
+      height: 26px;
+      padding: 0 12px;
       background: var(--bg-surface);
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pwa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--success-subtle);
+      color: var(--success);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+    }
+
+    .pwa-pill:hover {
+      filter: brightness(1.1);
+    }
+
+    .pwa-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
     }
 
     /* Preview Pane */
@@ -549,7 +679,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: repeating-conic-gradient(var(--bg-elevated) 0% 25%, var(--bg-app) 0% 50%) 50% / 20px 20px;
+      background-color: var(--preview-bg);
+      background-image: radial-gradient(var(--preview-dot) 1px, transparent 1px);
+      background-size: 16px 16px;
       overflow: auto;
       position: relative;
     }
@@ -559,16 +691,16 @@
       height: 100%;
       border: none;
       background: #ffffff;
-      transition: width 0.25s ease, height 0.25s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+      transition: width 0.22s ease, height 0.22s ease, border-radius 0.22s ease, box-shadow 0.22s ease;
     }
 
     .preview-stage.sim-mobile #preview-frame {
       width: 375px;
       max-width: 96%;
       height: min(760px, 94%);
-      border-radius: 24px;
-      border: 8px solid #1f2631;
-      box-shadow: var(--shadow);
+      border-radius: 26px;
+      border: 8px solid #181a20;
+      box-shadow: var(--shadow-lg);
     }
 
     .preview-stage.sim-tablet #preview-frame {
@@ -576,14 +708,15 @@
       max-width: 96%;
       height: min(920px, 94%);
       border-radius: 18px;
-      border: 8px solid #1f2631;
-      box-shadow: var(--shadow);
+      border: 8px solid #181a20;
+      box-shadow: var(--shadow-lg);
     }
 
-    /* Full-Page Zen Mode (Hide Toolbar) */
+    /* Full-Page Zen Mode */
     body.zen-mode .topbar,
     body.zen-mode .editor-pane,
     body.zen-mode .resizer,
+    body.zen-mode .statusbar,
     body.zen-mode .preview-pane .subbar {
       display: none !important;
     }
@@ -598,7 +731,7 @@
     }
 
     body.zen-mode .preview-stage {
-      background: #fff;
+      background: #ffffff;
     }
 
     body.zen-mode #preview-frame {
@@ -618,19 +751,19 @@
       z-index: 9999;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(17, 18, 22, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f4f4f5;
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: grab;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      transition: opacity 0.35s ease, transform 0.15s ease, background 0.2s ease;
+      box-shadow: var(--shadow-lg);
+      transition: opacity 0.3s ease, background 0.15s ease;
       touch-action: none;
       user-select: none;
     }
@@ -640,13 +773,121 @@
     }
 
     #zen-restore-btn.idle {
-      opacity: 0.38;
+      opacity: 0.32;
     }
 
     #zen-restore-btn:hover,
     #zen-restore-btn:active {
       opacity: 1 !important;
-      background: rgba(99, 102, 241, 0.94);
+      background: var(--accent);
+    }
+
+    /* PWA Info Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9600;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.15s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 12.5px;
+      margin-bottom: 4px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .sec-badge svg {
+      width: 12px;
+      height: 12px;
+      color: var(--success);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
     }
 
     /* Drag & Drop Overlay */
@@ -654,7 +895,7 @@
       position: fixed;
       inset: 0;
       z-index: 9500;
-      background: rgba(13, 17, 23, 0.85);
+      background: rgba(9, 9, 11, 0.84);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       display: none;
@@ -668,44 +909,46 @@
     }
 
     .drop-card {
-      border: 2px dashed var(--accent-2);
-      border-radius: 20px;
-      padding: 44px 36px;
+      border: 1.5px dashed var(--accent);
+      border-radius: 16px;
+      padding: 40px 32px;
       text-align: center;
-      background: rgba(22, 27, 34, 0.9);
-      color: #fff;
-      max-width: 400px;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      max-width: 380px;
       width: 100%;
+      box-shadow: var(--shadow-lg);
     }
 
     .drop-card h2 {
-      margin: 12px 0 6px;
-      font-size: 20px;
+      margin: 14px 0 6px;
+      font-size: 17px;
+      font-weight: 600;
     }
 
     .drop-card p {
       margin: 0;
-      color: #8b949e;
-      font-size: 14px;
+      color: var(--text-muted);
+      font-size: 13px;
     }
 
     /* Toast */
     #toast {
       position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
+      bottom: max(34px, calc(env(safe-area-inset-bottom) + 18px));
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: rgba(15, 23, 42, 0.92);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-strong);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
       font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-lg);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s, transform 0.25s;
+      transition: opacity 0.2s, transform 0.2s;
       z-index: 9999;
       white-space: nowrap;
       max-width: 90vw;
@@ -718,28 +961,32 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* Responsive Mobile & Tablet Tweaks */
+    /* Mobile & Tablet Responsive */
     @media (max-width: 767px) {
       :root {
-        --editor-size: 16px; /* Prevent iOS Safari auto-zoom on textarea focus */
+        --editor-size: 16px; /* Prevent iOS auto-zoom */
       }
       .topbar {
-        padding: 8px 10px;
+        padding: 6px 10px;
+        gap: 6px;
       }
-      .app-title {
-        display: none;
-      }
+      .app-title,
+      .divider-v,
       .btn-label {
         display: none;
       }
+      .filename-input {
+        width: 106px;
+        font-size: 12px;
+      }
       .btn {
-        height: 38px;
-        min-width: 38px;
-        padding: 0 10px;
+        height: 34px;
+        min-width: 34px;
+        padding: 0 8px;
       }
       .seg-btn {
-        height: 32px;
-        padding: 0 12px;
+        height: 28px;
+        padding: 0 10px;
       }
       #btn-split,
       .desktop-only {
@@ -751,8 +998,11 @@
         padding-right: 6px;
       }
       .mini-btn {
-        height: 32px;
-        padding: 0 10px;
+        height: 28px;
+        padding: 0 9px;
+      }
+      .subbar {
+        height: 40px;
       }
     }
   </style>
@@ -762,25 +1012,31 @@
     <!-- Top Toolbar -->
     <header class="topbar">
       <div class="brand-group">
-        <div class="logo" title="HTML studio">&lt;/&gt;</div>
+        <div class="brand-icon" title="HTML Studio">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M24 22L13 32l11 10M40 22l11 10-11 10" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M35 19l-6 26" stroke="#f4f4f5" stroke-width="3.8" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div class="title-wrap">
-          <span class="app-title">HTML studio</span>
-          <input id="filename-input" class="filename-input" type="text" value="galaxy-demo.html" spellcheck="false" title="點擊更改檔案名稱">
+          <span class="app-title">HTML Studio</span>
+          <span class="divider-v"></span>
+          <input id="filename-input" class="filename-input" type="text" value="nebula-canvas.html" spellcheck="false" title="點擊更改檔案名稱" aria-label="檔案名稱">
         </div>
       </div>
 
       <!-- View Switcher -->
       <div class="segmented" role="tablist" aria-label="檢視模式">
         <button id="btn-code" class="seg-btn" data-mode="code" title="代碼編輯器">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           代碼
         </button>
         <button id="btn-split" class="seg-btn active" data-mode="split" title="雙欄並排">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/></svg>
           雙欄
         </button>
         <button id="btn-preview" class="seg-btn" data-mode="preview" title="網頁預覽">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           預覽
         </button>
       </div>
@@ -789,41 +1045,58 @@
       <div class="toolbar-actions">
         <input id="file-input" type="file" accept=".html,.htm,text/html,.txt,.svg" hidden>
 
+        <button id="btn-install" class="btn" title="安裝為桌面／手機應用程式 (PWA)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+          <span class="btn-label">安裝</span>
+        </button>
+
         <button id="btn-open" class="btn btn-primary" title="開啟本機 .html 檔案">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span class="btn-label">開啟</span>
         </button>
 
         <div class="dropdown" id="tpl-dropdown">
-          <button id="btn-tpl" class="btn" title="內建趣味範本">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <button id="btn-tpl" class="btn" title="內建離線範本">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span class="btn-label">範本</span>
           </button>
           <div class="dropdown-menu">
-            <button class="menu-item" data-tpl="galaxy">
-              <span>🌌 互動粒子星空</span><small>Canvas</small>
+            <button class="menu-item" data-tpl="nebula">
+              <span class="menu-item-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"/></svg>
+                互動粒子場
+              </span>
+              <small>Canvas</small>
             </button>
             <button class="menu-item" data-tpl="clock">
-              <span>⏱️ 霓虹數碼時鐘</span><small>互動小工具</small>
+              <span class="menu-item-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                極簡數碼時鐘
+              </span>
+              <small>Widget</small>
             </button>
             <button class="menu-item" data-tpl="blank">
-              <span>📄 空白 HTML5 模板</span><small>全新開始</small>
+              <span class="menu-item-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                空白 HTML5 模板
+              </span>
+              <small>Starter</small>
             </button>
           </div>
         </div>
 
-        <button id="btn-save" class="btn" title="儲存為 .html 檔案 (Ctrl/Cmd + S)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <button id="btn-save" class="btn" title="匯出 .html 檔案 (Ctrl/Cmd + S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span class="btn-label">匯出</span>
         </button>
 
-        <button id="btn-zen" class="btn btn-accent" title="隱藏工具列，整頁顯示網頁">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-          <span class="btn-label">全頁顯示</span>
+        <button id="btn-zen" class="btn" title="隱藏工具列，全頁顯示預覽">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          <span class="btn-label">全頁</span>
         </button>
 
-        <button id="btn-theme" class="btn btn-icon" title="切換深色／淺色主題">
-          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <button id="btn-theme" class="btn btn-ghost btn-icon" title="切換深色／淺色主題" aria-label="切換主題">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
         </button>
       </div>
     </header>
@@ -834,7 +1107,7 @@
       <section class="pane editor-pane" id="editor-pane">
         <div class="subbar">
           <div class="subbar-group">
-            <button class="mini-btn sym-btn" data-insert="  " title="插入 Tab (2 空格)">Tab</button>
+            <button class="mini-btn sym-btn" data-insert="  " title="插入縮排 (2 空格)">Tab</button>
             <button class="mini-btn sym-btn" data-insert="<">&lt;</button>
             <button class="mini-btn sym-btn" data-insert=">">&gt;</button>
             <button class="mini-btn sym-btn" data-insert="/">/</button>
@@ -844,8 +1117,14 @@
             <button class="mini-btn sym-btn" data-insert="}">}</button>
           </div>
           <div class="subbar-group">
-            <button id="btn-paste" class="mini-btn" title="從剪貼簿貼上">📋 貼上</button>
-            <button id="btn-copy" class="mini-btn" title="複製全部代碼">📄 複製</button>
+            <button id="btn-paste" class="mini-btn" title="從剪貼簿貼上">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+              貼上
+            </button>
+            <button id="btn-copy" class="mini-btn" title="複製全部代碼">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              複製
+            </button>
             <button id="btn-font-down" class="mini-btn" title="縮小字體">A-</button>
             <button id="btn-font-up" class="mini-btn" title="放大字體">A+</button>
           </div>
@@ -863,58 +1142,134 @@
               autocorrect="off"
               wrap="off"
               aria-label="HTML 代碼編輯器"
-              placeholder="在此輸入或貼上 HTML 代碼，亦可直接拖放 .html 檔案至此..."
+              placeholder="輸入或貼上 HTML 代碼，亦可拖放本機 .html 檔案至此..."
             ></textarea>
           </div>
-        </div>
-
-        <div class="statusbar">
-          <span id="status-cursor">Ln 1, Col 1</span>
-          <span id="status-stats">0 行 · 0 字元</span>
         </div>
       </section>
 
       <!-- Resizer -->
-      <div class="resizer" id="resizer" title="左右拖拉調整比例"></div>
+      <div class="resizer" id="resizer" title="左右拖拉調整欄寬"></div>
 
       <!-- Preview Pane -->
       <section class="pane preview-pane" id="preview-pane">
         <div class="subbar">
           <div class="subbar-group">
-            <button id="btn-run" class="mini-btn" title="重新執行預覽 (Ctrl/Cmd + Enter)">↻ 重整</button>
-            <button id="btn-autorun" class="mini-btn active" title="輸入時自動即時預覽">⚡ 即時預覽</button>
+            <button id="btn-run" class="mini-btn" title="重新執行預覽 (Ctrl/Cmd + Enter)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              重整
+            </button>
+            <button id="btn-autorun" class="mini-btn active" title="輸入時自動即時預覽">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              即時預覽
+            </button>
           </div>
           <div class="subbar-group">
-            <button class="mini-btn desktop-only active" data-sim="full" title="100% 滿版">🖥️ 滿版</button>
-            <button class="mini-btn desktop-only" data-sim="mobile" title="模擬手機 (375px)">📱 手機</button>
-            <button class="mini-btn desktop-only" data-sim="tablet" title="模擬平板 (768px)">📟 平板</button>
-            <button id="btn-zen-2" class="mini-btn" title="隱藏所有工具列">⛶ 隱藏工具列</button>
+            <button class="mini-btn desktop-only active" data-sim="full" title="100% 滿版">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              滿版
+            </button>
+            <button class="mini-btn desktop-only" data-sim="mobile" title="模擬手機 (375px)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              手機
+            </button>
+            <button class="mini-btn desktop-only" data-sim="tablet" title="模擬平板 (768px)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              平板
+            </button>
+            <button id="btn-zen-2" class="mini-btn" title="隱藏所有工具列">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              隱藏工具列
+            </button>
           </div>
         </div>
 
         <div class="preview-stage" id="preview-stage">
           <iframe
             id="preview-frame"
-            title="HTML 預覽視窗"
-            sandbox="allow-scripts allow-forms allow-modals allow-popups allow-same-origin"
+            title="HTML 沙盒預覽視窗"
+            sandbox="allow-scripts allow-forms allow-modals allow-popups"
+            referrerpolicy="no-referrer"
           ></iframe>
         </div>
       </section>
     </main>
+
+    <!-- Global Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <span id="status-cursor">Ln 1, Col 1</span>
+        <span id="status-stats">0 行 · 0 字元</span>
+      </div>
+      <div class="status-group">
+        <button id="btn-pwa-info" class="pwa-pill" title="檢視離線 PWA 與安全隔離狀態">
+          <span class="pwa-dot"></span>
+          <span id="pwa-status-text">離線安全模式</span>
+        </button>
+      </div>
+    </footer>
   </div>
 
   <!-- Floating Restore Button in Full-Page Mode -->
   <button id="zen-restore-btn" title="點擊返回工具列（可按住拖曳位置）">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="15" height="15"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
     顯示工具列
   </button>
+
+  <!-- PWA & Security Modal -->
+  <div class="modal-backdrop" id="pwa-modal" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title" id="pwa-modal-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="color: var(--accent)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>離線 PWA 與安全隔離</span>
+        </div>
+        <button id="btn-close-modal" class="btn btn-ghost btn-icon" aria-label="關閉">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="badge-row">
+          <span class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            零第三方依賴
+          </span>
+          <span class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            沙盒 Origin 隔離
+          </span>
+          <span class="sec-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            100% 離線運行
+          </span>
+        </div>
+
+        <div class="info-box">
+          <strong>安全架構說明</strong>
+          所有代碼均於本機執行，無任何外部 CDN、追蹤器或遠端請求。預覽視窗採用嚴格沙盒隔離（不含同源存取權限），防止預覽網頁讀取編輯器草稿或本地資料。
+        </div>
+
+        <div class="info-box">
+          <strong>安裝為獨立 App（手機與電腦）</strong>
+          已內建 PWA Manifest 及高解像度向量／PNG 應用程式圖示：
+          <br>• <b>iOS Safari：</b>點擊底部「分享」→「加至主畫面」
+          <br>• <b>Android / 桌面 Chrome / Edge：</b>點擊網址列右側「安裝」圖示（或上方「安裝」按鈕）
+          <br>• <b>本機單檔離線：</b>直接於檔案管理員開啟此 HTML 檔即可完全離線使用。
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-modal-install" class="btn btn-primary" style="display: none;">立即安裝 App</button>
+        <button id="btn-modal-ok" class="btn">知道了</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Drag & Drop Overlay -->
   <div id="drop-overlay">
     <div class="drop-card">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" width="52" height="52"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="44" height="44" style="color: var(--accent)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
       <h2>放開即可載入檔案</h2>
-      <p>支援 .html / .htm / .txt 離線檔案</p>
+      <p>支援本機 .html / .htm / .txt / .svg 離線開啟</p>
     </div>
   </div>
 
@@ -926,25 +1281,128 @@
       'use strict';
 
       // ==========================================
-      // 1. 內建趣味範本 (無任何外部依賴)
+      // 1. 離線 PWA 圖示與 Manifest 生成 (零第三方)
+      // ==========================================
+      function renderAppIconPng(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return '';
+
+        const r = size * 0.22;
+        const bg = ctx.createLinearGradient(0, 0, size, size);
+        bg.addColorStop(0, '#181b24');
+        bg.addColorStop(1, '#09090b');
+
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fillStyle = bg;
+        ctx.fill();
+
+        ctx.lineWidth = Math.max(2, size * 0.025);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+        ctx.stroke();
+
+        // Subtle top-left highlight
+        const glow = ctx.createRadialGradient(size * 0.28, size * 0.24, 0, size * 0.28, size * 0.24, size * 0.7);
+        glow.addColorStop(0, 'rgba(59, 130, 246, 0.22)');
+        glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
+        ctx.fillStyle = glow;
+        ctx.fill();
+
+        // Draw </> mark
+        const scale = size / 64;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const accentGrad = ctx.createLinearGradient(0, size * 0.3, size, size * 0.7);
+        accentGrad.addColorStop(0, '#60a5fa');
+        accentGrad.addColorStop(1, '#3b82f6');
+
+        ctx.strokeStyle = accentGrad;
+        ctx.lineWidth = 4.4 * scale;
+        ctx.beginPath();
+        ctx.moveTo(24 * scale, 22 * scale);
+        ctx.lineTo(13 * scale, 32 * scale);
+        ctx.lineTo(24 * scale, 42 * scale);
+        ctx.moveTo(40 * scale, 22 * scale);
+        ctx.lineTo(51 * scale, 32 * scale);
+        ctx.lineTo(40 * scale, 42 * scale);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#f4f4f5';
+        ctx.lineWidth = 3.8 * scale;
+        ctx.beginPath();
+        ctx.moveTo(35 * scale, 19 * scale);
+        ctx.lineTo(29 * scale, 45 * scale);
+        ctx.stroke();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      function initPWA() {
+        try {
+          const icon180 = renderAppIconPng(180);
+          const icon192 = renderAppIconPng(192);
+          const icon512 = renderAppIconPng(512);
+
+          const appleIcon = document.getElementById('apple-touch-icon');
+          if (appleIcon && icon180) appleIcon.href = icon180;
+
+          const manifestObj = {
+            name: 'HTML Studio',
+            short_name: 'HTML Studio',
+            description: '離線單檔 HTML5 / CSS3 / JS 編輯與預覽工作室',
+            start_url: window.location.href,
+            display: 'standalone',
+            background_color: '#09090b',
+            theme_color: '#09090b',
+            orientation: 'any',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+
+          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(blob);
+          const manifestEl = document.getElementById('pwa-manifest');
+          if (manifestEl) manifestEl.href = manifestUrl;
+        } catch (e) {}
+      }
+
+      initPWA();
+
+      // ==========================================
+      // 2. 內建專業離線範本 (零外部依賴)
       // ==========================================
       const TEMPLATES = {
-        galaxy: {
-          name: 'galaxy-demo.html',
+        nebula: {
+          name: 'nebula-canvas.html',
           code: `<!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>互動粒子星空</title>
+  <title>互動粒子場</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       height: 100vh;
       overflow: hidden;
-      background: radial-gradient(circle at top, #1b2240 0%, #090c18 100%);
-      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif;
-      color: #fff;
+      background: radial-gradient(circle at 50% 25%, #161b2e 0%, #09090b 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang HK", sans-serif;
+      color: #f4f4f5;
       display: grid;
       place-items: center;
       user-select: none;
@@ -955,54 +1413,62 @@
       width: 100%;
       height: 100%;
     }
-    .card {
+    .panel {
       position: relative;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 22px;
-      padding: 28px 32px;
+      background: rgba(17, 18, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 28px 30px;
       text-align: center;
       max-width: 340px;
       width: 88%;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 8px;
     }
     h1 {
-      font-size: 22px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       margin-bottom: 8px;
-      background: linear-gradient(90deg, #60a5fa, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      color: transparent;
     }
     p {
-      font-size: 14px;
-      color: #cbd5e1;
+      font-size: 13.5px;
+      color: #a1a1aa;
       line-height: 1.6;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
     button {
-      border: none;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
       color: #fff;
-      background: linear-gradient(135deg, #6366f1, #ec4899);
+      background: #2563eb;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
-      transition: transform 0.12s;
+      transition: background 0.15s, transform 0.1s;
     }
-    button:active { transform: scale(0.95); }
+    button:hover { background: #1d4ed8; }
+    button:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <canvas id="sky"></canvas>
-  <div class="card">
-    <h1>✨ 離線 HTML5 成功運行！</h1>
-    <p>試試喺畫面滑動手指或移動滑鼠，亦可以點擊右上角「全頁顯示」隱藏工具列體驗！</p>
-    <button id="burst">🎆 放煙花粒子</button>
+  <div class="panel">
+    <div class="eyebrow">HTML5 Canvas</div>
+    <h1>離線互動粒子場</h1>
+    <p>移動指標或觸控畫面可與粒子互動，點擊「全頁」即可隱藏工具列進行全螢幕測試。</p>
+    <button id="burst">觸發粒子擴散</button>
   </div>
 
   <script>
@@ -1022,20 +1488,20 @@
       constructor(x, y, burst) {
         this.x = x ?? Math.random() * w;
         this.y = y ?? Math.random() * h;
-        const speed = burst ? (Math.random() * 5 + 1.5) : (Math.random() * 0.7 + 0.2);
+        const speed = burst ? (Math.random() * 4.5 + 1.5) : (Math.random() * 0.6 + 0.15);
         const angle = Math.random() * Math.PI * 2;
         this.vx = Math.cos(angle) * speed;
         this.vy = Math.sin(angle) * speed;
-        this.r = burst ? Math.random() * 3 + 1.5 : Math.random() * 2 + 1;
-        this.hue = Math.random() * 140 + 180;
-        this.life = burst ? 90 : Infinity;
+        this.r = burst ? Math.random() * 2.5 + 1.2 : Math.random() * 1.8 + 0.8;
+        this.hue = Math.random() * 40 + 200;
+        this.life = burst ? 85 : Infinity;
       }
       update() {
         this.x += this.vx;
         this.y += this.vy;
         if (this.life !== Infinity) {
-          this.vx *= 0.98;
-          this.vy *= 0.98;
+          this.vx *= 0.97;
+          this.vy *= 0.97;
           this.life--;
         } else {
           if (this.x < 0 || this.x > w) this.vx *= -1;
@@ -1045,19 +1511,19 @@
         const dy = pointer.y - this.y;
         const dist = Math.hypot(dx, dy);
         if (dist < 110 && dist > 1) {
-          this.x -= dx * 0.018;
-          this.y -= dy * 0.018;
+          this.x -= dx * 0.016;
+          this.y -= dy * 0.016;
         }
       }
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx.fillStyle = \`hsla(\${this.hue}, 90%, 72%, \${this.life < 30 ? this.life / 30 : 0.85})\`;
+        ctx.fillStyle = \`hsla(\${this.hue}, 85%, 70%, \${this.life < 28 ? this.life / 28 : 0.8})\`;
         ctx.fill();
       }
     }
 
-    for (let i = 0; i < 75; i++) particles.push(new Particle());
+    for (let i = 0; i < 70; i++) particles.push(new Particle());
 
     window.addEventListener('pointermove', e => {
       pointer.x = e.clientX;
@@ -1068,11 +1534,11 @@
       const rect = e.target.getBoundingClientRect();
       const cx = rect.left + rect.width / 2;
       const cy = rect.top + rect.height / 2;
-      for (let i = 0; i < 40; i++) particles.push(new Particle(cx, cy, true));
+      for (let i = 0; i < 36; i++) particles.push(new Particle(cx, cy, true));
     });
 
     function loop() {
-      ctx.fillStyle = 'rgba(9, 12, 24, 0.25)';
+      ctx.fillStyle = 'rgba(9, 9, 11, 0.28)';
       ctx.fillRect(0, 0, w, h);
       particles = particles.filter(p => p.life > 0);
       for (let i = 0; i < particles.length; i++) {
@@ -1083,7 +1549,7 @@
           const q = particles[j];
           const d = Math.hypot(p.x - q.x, p.y - q.y);
           if (d < 95) {
-            ctx.strokeStyle = \`rgba(148, 163, 184, \${(1 - d / 95) * 0.22})\`;
+            ctx.strokeStyle = \`rgba(148, 163, 184, \${(1 - d / 95) * 0.2})\`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -1100,42 +1566,43 @@
 </html>`
         },
         clock: {
-          name: 'neon-clock.html',
+          name: 'chronometer.html',
           code: `<!DOCTYPE html>
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>霓虹數碼時鐘</title>
+  <title>極簡數碼時鐘</title>
   <style>
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #070b14;
+      background: #09090b;
       font-family: "SF Mono", Menlo, monospace;
-      color: #e2e8f0;
+      color: #f4f4f5;
     }
     .panel {
       text-align: center;
-      padding: 36px 40px;
-      border-radius: 24px;
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      box-shadow: 0 0 40px rgba(34, 211, 238, 0.15);
+      padding: 36px 44px;
+      border-radius: 16px;
+      background: #111216;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
     }
     .time {
-      font-size: clamp(38px, 10vw, 68px);
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #22d3ee;
-      text-shadow: 0 0 22px rgba(34, 211, 238, 0.6);
+      font-size: clamp(36px, 9vw, 64px);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: #60a5fa;
     }
     .date {
       margin-top: 10px;
-      color: #94a3b8;
-      font-size: 15px;
+      color: #71717a;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", sans-serif;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -1165,28 +1632,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的離線網頁</title>
+  <title>空白 HTML5 模板</title>
   <style>
     body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang HK", sans-serif;
       max-width: 720px;
       margin: 48px auto;
       padding: 0 20px;
       line-height: 1.7;
-      color: #1e293b;
+      color: #0f172a;
+      background: #ffffff;
     }
   </style>
 </head>
 <body>
-  <h1>你好，世界！</h1>
-  <p>喺左側編輯 HTML5、CSS3 或 JavaScript，右側會即時顯示結果。</p>
+  <h1>HTML5 離線專案</h1>
+  <p>於編輯器修改 HTML5、CSS3 或 JavaScript，右側將即時渲染預覽結果。</p>
 </body>
 </html>`
         }
       };
 
       // ==========================================
-      // 2. DOM 元素與狀態
+      // 3. DOM 元素與狀態
       // ==========================================
       const els = {
         workspace: document.getElementById('workspace'),
@@ -1200,6 +1668,7 @@
         previewFrame: document.getElementById('preview-frame'),
         filenameInput: document.getElementById('filename-input'),
         fileInput: document.getElementById('file-input'),
+        btnInstall: document.getElementById('btn-install'),
         btnOpen: document.getElementById('btn-open'),
         btnSave: document.getElementById('btn-save'),
         btnZen: document.getElementById('btn-zen'),
@@ -1217,14 +1686,22 @@
         dropOverlay: document.getElementById('drop-overlay'),
         toast: document.getElementById('toast'),
         statusCursor: document.getElementById('status-cursor'),
-        statusStats: document.getElementById('status-stats')
+        statusStats: document.getElementById('status-stats'),
+        btnPwaInfo: document.getElementById('btn-pwa-info'),
+        pwaStatusText: document.getElementById('pwa-status-text'),
+        pwaModal: document.getElementById('pwa-modal'),
+        btnCloseModal: document.getElementById('btn-close-modal'),
+        btnModalOk: document.getElementById('btn-modal-ok'),
+        btnModalInstall: document.getElementById('btn-modal-install'),
+        metaThemeColor: document.getElementById('meta-theme-color')
       };
 
       let autoRun = true;
       let runTimer = null;
       let toastTimer = null;
       let zenIdleTimer = null;
-      let editorFontSize = window.innerWidth < 768 ? 16 : 14;
+      let deferredInstallPrompt = null;
+      let editorFontSize = window.innerWidth < 768 ? 16 : 13.5;
 
       function storageGet(key, fallback) {
         try {
@@ -1245,11 +1722,58 @@
         els.toast.textContent = msg;
         els.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2500);
       }
 
       // ==========================================
-      // 3. 純 JS 單遍掃描 Syntax Highlighter
+      // 4. PWA 安裝提示與狀態偵測
+      // ==========================================
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        els.pwaStatusText.textContent = 'PWA 獨立模式';
+      } else if (!navigator.onLine) {
+        els.pwaStatusText.textContent = '完全離線運行中';
+      }
+
+      window.addEventListener('online', () => {
+        if (!isStandalone) els.pwaStatusText.textContent = '離線安全模式';
+      });
+      window.addEventListener('offline', () => {
+        if (!isStandalone) els.pwaStatusText.textContent = '完全離線運行中';
+      });
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        els.btnInstall.classList.add('visible');
+        els.btnModalInstall.style.display = 'inline-flex';
+      });
+
+      async function triggerInstall() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('已加入應用程式安裝佇列');
+        }
+        deferredInstallPrompt = null;
+        els.btnInstall.classList.remove('visible');
+        els.btnModalInstall.style.display = 'none';
+        els.pwaModal.classList.remove('open');
+      }
+
+      els.btnInstall.addEventListener('click', triggerInstall);
+      els.btnModalInstall.addEventListener('click', triggerInstall);
+
+      els.btnPwaInfo.addEventListener('click', () => els.pwaModal.classList.add('open'));
+      els.btnCloseModal.addEventListener('click', () => els.pwaModal.classList.remove('open'));
+      els.btnModalOk.addEventListener('click', () => els.pwaModal.classList.remove('open'));
+      els.pwaModal.addEventListener('click', (e) => {
+        if (e.target === els.pwaModal) els.pwaModal.classList.remove('open');
+      });
+
+      // ==========================================
+      // 5. 純 JS 單遍掃描 Syntax Highlighter
       // ==========================================
       function escHtml(str) {
         return str
@@ -1348,13 +1872,12 @@
           last = re.lastIndex;
         }
         if (last < code.length) out += escHtml(code.slice(last));
-        // 若結尾為換行，補上空格令 pre 與 textarea 捲動高度一致
         if (code.endsWith('\n') || code === '') out += ' ';
         return out;
       }
 
       // ==========================================
-      // 4. 編輯器更新、行號、游標狀態與預覽
+      // 6. 編輯器更新、行號、游標狀態與預覽
       // ==========================================
       function updateEditorUI() {
         const val = els.editor.value;
@@ -1409,7 +1932,7 @@
       }
 
       // ==========================================
-      // 5. 事件綁定
+      // 7. 事件綁定
       // ==========================================
       els.editor.addEventListener('input', () => {
         updateEditorUI();
@@ -1437,14 +1960,12 @@
         }
       });
 
-      // 快速符號列
       document.querySelectorAll('.sym-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           insertAtCursor(btn.dataset.insert);
         });
       });
 
-      // 字體大小調整
       function applyFontSize(size) {
         editorFontSize = Math.max(11, Math.min(24, size));
         document.documentElement.style.setProperty('--editor-size', editorFontSize + 'px');
@@ -1456,7 +1977,6 @@
       els.btnFontDown.addEventListener('click', () => applyFontSize(editorFontSize - 1));
       els.btnFontUp.addEventListener('click', () => applyFontSize(editorFontSize + 1));
 
-      // 檢視模式切換
       function setViewMode(mode) {
         if (window.innerWidth < 768 && mode === 'split') {
           mode = 'preview';
@@ -1474,7 +1994,6 @@
         btn.addEventListener('click', () => setViewMode(btn.dataset.mode));
       });
 
-      // 裝置模擬切換 (Desktop)
       document.querySelectorAll('[data-sim]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('[data-sim]').forEach(b => b.classList.remove('active'));
@@ -1485,7 +2004,6 @@
         });
       });
 
-      // 雙欄拖拉調整
       let isResizing = false;
       els.resizer.addEventListener('pointerdown', (e) => {
         isResizing = true;
@@ -1507,7 +2025,6 @@
         els.previewFrame.style.pointerEvents = '';
       });
 
-      // 開啟本機 .html 檔案
       function loadFileObject(file) {
         if (!file) return;
         const reader = new FileReader();
@@ -1534,7 +2051,6 @@
         }
       });
 
-      // 全域拖放載入
       let dragDepth = 0;
       window.addEventListener('dragenter', (e) => {
         e.preventDefault();
@@ -1556,10 +2072,9 @@
         }
       });
 
-      // 下載匯出 .html
       function saveHtmlFile() {
         let name = (els.filenameInput.value || 'webpage.html').trim();
-        if (!/\.(html?|txt)$/i.test(name)) name += '.html';
+        if (!/\.(html?|txt|svg)$/i.test(name)) name += '.html';
         const blob = new Blob([els.editor.value], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1577,7 +2092,6 @@
         storageSet('offline_html_filename', els.filenameInput.value);
       });
 
-      // 複製與貼上
       els.btnCopy.addEventListener('click', async () => {
         try {
           await navigator.clipboard.writeText(els.editor.value);
@@ -1605,7 +2119,6 @@
         }
       });
 
-      // 預覽控制
       els.btnRun.addEventListener('click', () => {
         runPreview();
         showToast('已重新載入預覽');
@@ -1618,7 +2131,6 @@
         showToast(autoRun ? '已開啟即時預覽' : '已切換為手動重整');
       });
 
-      // 範本選單
       els.btnTpl.addEventListener('click', (e) => {
         e.stopPropagation();
         els.tplDropdown.classList.toggle('open');
@@ -1634,14 +2146,16 @@
           storageSet('offline_html_draft', tpl.code);
           updateEditorUI();
           runPreview();
-          showToast('已切換範本：' + tpl.name);
+          showToast('已載入範本：' + tpl.name);
         });
       });
 
-      // 深色／淺色主題
       function applyTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         storageSet('offline_html_theme', theme);
+        if (els.metaThemeColor) {
+          els.metaThemeColor.setAttribute('content', theme === 'dark' ? '#09090b' : '#f8fafc');
+        }
       }
       applyTheme(storageGet('offline_html_theme', 'dark'));
 
@@ -1651,7 +2165,7 @@
       });
 
       // ==========================================
-      // 6. 隱藏工具列整頁顯示 (Zen Mode) + 可拖曳返回鈕
+      // 8. 全頁 Zen Mode + 可拖曳返回鈕
       // ==========================================
       function resetZenIdleTimer() {
         els.zenRestoreBtn.classList.remove('idle');
@@ -1667,7 +2181,7 @@
         runPreview();
         document.body.classList.add('zen-mode');
         resetZenIdleTimer();
-        showToast('已隱藏工具列！點擊右上角按鈕或按 Esc 返回');
+        showToast('已進入全頁模式，按 Esc 或點擊右上角按鈕返回');
       }
 
       function exitZenMode() {
@@ -1679,7 +2193,6 @@
       els.btnZen.addEventListener('click', enterZenMode);
       els.btnZen2.addEventListener('click', enterZenMode);
 
-      // 允許拖曳浮動「顯示工具列」按鈕，避免遮擋網頁角落按鈕
       let dragBtnState = null;
       els.zenRestoreBtn.addEventListener('pointerdown', (e) => {
         resetZenIdleTimer();
@@ -1715,10 +2228,13 @@
         if (!wasMoved) exitZenMode();
       });
 
-      // 鍵盤快捷鍵
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && document.body.classList.contains('zen-mode')) {
-          exitZenMode();
+        if (e.key === 'Escape') {
+          if (els.pwaModal.classList.contains('open')) {
+            els.pwaModal.classList.remove('open');
+          } else if (document.body.classList.contains('zen-mode')) {
+            exitZenMode();
+          }
         }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
           e.preventDefault();
@@ -1732,14 +2248,13 @@
       });
 
       // ==========================================
-      // 7. 初始化
+      // 9. 初始化
       // ==========================================
       const savedDraft = storageGet('offline_html_draft', null);
       const savedName = storageGet('offline_html_filename', null);
-      els.editor.value = savedDraft !== null ? savedDraft : TEMPLATES.galaxy.code;
-      els.filenameInput.value = savedName !== null ? savedName : TEMPLATES.galaxy.name;
+      els.editor.value = savedDraft !== null ? savedDraft : TEMPLATES.nebula.code;
+      els.filenameInput.value = savedName !== null ? savedName : TEMPLATES.nebula.name;
 
-      // 行動裝置預設以預覽起步（方便直接睇效果，隨時切去「代碼」）
       setViewMode(window.innerWidth < 768 ? 'preview' : 'split');
       updateEditorUI();
       runPreview();
