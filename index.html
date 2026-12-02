@@ -1734,6 +1734,9 @@
       let zenIdleTimer = null;
       let deferredInstallPrompt = null;
       let editorFontSize = window.innerWidth < 768 ? 16 : 13.5;
+      let findMatches = [];
+      let findIndex = -1;
+      let findCaseSensitive = false;
 
       function storageGet(key, fallback) {
         try {
@@ -2266,10 +2269,6 @@
       // ==========================================
       // 7b. 搜尋與取代功能
       // ==========================================
-      let findMatches = [];
-      let findIndex = -1;
-      let findCaseSensitive = false;
-
       function renderFindHighlights() {
         if (!els.findBar.classList.contains('open') || !els.findInput.value || findMatches.length === 0) {
           els.findHighlights.innerHTML = '';
