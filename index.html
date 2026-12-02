@@ -522,6 +522,95 @@
       color: var(--text-main);
     }
 
+
+    /* Find & Replace Bar */
+    .find-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .find-bar.open {
+      display: flex;
+    }
+
+    .find-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .find-input {
+      flex: 1;
+      min-width: 90px;
+      height: 26px;
+      padding: 0 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      outline: none;
+    }
+
+    .find-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    .find-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 44px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    #find-highlights {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 14px 40px 40px 16px;
+      border: 0;
+      font-family: var(--font-mono);
+      font-size: var(--editor-size);
+      line-height: var(--editor-lh);
+      tab-size: 2;
+      -moz-tab-size: 2;
+      white-space: pre;
+      letter-spacing: 0;
+      word-spacing: 0;
+      font-variant-ligatures: none;
+      box-sizing: border-box;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      color: transparent;
+      user-select: none;
+    }
+
+    #find-highlights mark {
+      background: rgba(250, 204, 21, 0.24);
+      color: transparent;
+      border-radius: 2px;
+    }
+
+    #find-highlights mark.active {
+      background: rgba(250, 204, 21, 0.5);
+      outline: 1px solid rgba(234, 179, 8, 0.85);
+    }
+
     /* Syntax Highlighting Editor */
     .editor-container {
       flex: 1;
@@ -1004,6 +1093,10 @@
       .subbar {
         height: 40px;
       }
+      .find-input {
+        height: 30px;
+        font-size: 16px;
+      }
     }
   </style>
 </head>
@@ -1117,6 +1210,10 @@
             <button class="mini-btn sym-btn" data-insert="}">}</button>
           </div>
           <div class="subbar-group">
+            <button id="btn-find" class="mini-btn" title="搜尋／取代 (Ctrl/Cmd + F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              搜尋
+            </button>
             <button id="btn-paste" class="mini-btn" title="從剪貼簿貼上">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
               貼上
@@ -1130,9 +1227,26 @@
           </div>
         </div>
 
+        <div class="find-bar" id="find-bar">
+          <div class="find-row">
+            <input id="find-input" class="find-input" type="text" placeholder="搜尋代碼..." spellcheck="false" autocomplete="off" aria-label="搜尋代碼">
+            <span id="find-count" class="find-count">0 / 0</span>
+            <button id="btn-find-case" class="mini-btn" title="區分大小寫">Aa</button>
+            <button id="btn-find-prev" class="mini-btn" title="上一個 (Shift + Enter)">↑</button>
+            <button id="btn-find-next" class="mini-btn" title="下一個 (Enter)">↓</button>
+          </div>
+          <div class="find-row">
+            <input id="replace-input" class="find-input" type="text" placeholder="取代為..." spellcheck="false" autocomplete="off" aria-label="取代為">
+            <button id="btn-replace" class="mini-btn" title="取代目前選取">取代</button>
+            <button id="btn-replace-all" class="mini-btn" title="全部取代">全部</button>
+            <button id="btn-find-close" class="mini-btn" title="關閉搜尋 (Esc)">✕</button>
+          </div>
+        </div>
+
         <div class="editor-container">
           <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
           <div class="code-stage">
+            <pre id="find-highlights" aria-hidden="true"></pre>
             <pre id="highlight-layer" aria-hidden="true"><code id="highlight-code"></code></pre>
             <textarea
               id="code-editor"
@@ -1567,6 +1681,18 @@
         editorPane: document.getElementById('editor-pane'),
         resizer: document.getElementById('resizer'),
         editor: document.getElementById('code-editor'),
+        findBar: document.getElementById('find-bar'),
+        findInput: document.getElementById('find-input'),
+        replaceInput: document.getElementById('replace-input'),
+        findCount: document.getElementById('find-count'),
+        findHighlights: document.getElementById('find-highlights'),
+        btnFind: document.getElementById('btn-find'),
+        btnFindCase: document.getElementById('btn-find-case'),
+        btnFindPrev: document.getElementById('btn-find-prev'),
+        btnFindNext: document.getElementById('btn-find-next'),
+        btnReplace: document.getElementById('btn-replace'),
+        btnReplaceAll: document.getElementById('btn-replace-all'),
+        btnFindClose: document.getElementById('btn-find-close'),
         highlightLayer: document.getElementById('highlight-layer'),
         highlightCode: document.getElementById('highlight-code'),
         lineNumbers: document.getElementById('line-numbers'),
@@ -1797,6 +1923,7 @@
         els.lineNumbers.textContent = nums;
         els.statusStats.textContent = `${lineCount} 行 · ${val.length} 字元`;
         updateCursorStatus();
+        if (typeof updateFindMatches === "function") updateFindMatches(false);
       }
 
       function updateCursorStatus() {
@@ -1811,6 +1938,8 @@
       function syncScroll() {
         els.highlightLayer.scrollTop = els.editor.scrollTop;
         els.highlightLayer.scrollLeft = els.editor.scrollLeft;
+        els.findHighlights.scrollTop = els.editor.scrollTop;
+        els.findHighlights.scrollLeft = els.editor.scrollLeft;
         els.lineNumbers.scrollTop = els.editor.scrollTop;
       }
 
@@ -2134,6 +2263,172 @@
         if (!wasMoved) exitZenMode();
       });
 
+      // ==========================================
+      // 7b. 搜尋與取代功能
+      // ==========================================
+      let findMatches = [];
+      let findIndex = -1;
+      let findCaseSensitive = false;
+
+      function renderFindHighlights() {
+        if (!els.findBar.classList.contains('open') || !els.findInput.value || findMatches.length === 0) {
+          els.findHighlights.innerHTML = '';
+          return;
+        }
+        const val = els.editor.value;
+        const qLen = els.findInput.value.length;
+        let out = '';
+        let last = 0;
+        for (let i = 0; i < findMatches.length; i++) {
+          const start = findMatches[i];
+          if (start > last) out += escHtml(val.slice(last, start));
+          const cls = i === findIndex ? ' class="active"' : '';
+          out += '<mark' + cls + '>' + escHtml(val.slice(start, start + qLen)) + '</mark>';
+          last = start + qLen;
+        }
+        if (last < val.length) out += escHtml(val.slice(last));
+        if (val.endsWith('\n') || val === '') out += ' ';
+        els.findHighlights.innerHTML = out;
+        syncScroll();
+      }
+
+      function scrollEditorToIndex(pos) {
+        const val = els.editor.value;
+        const before = val.slice(0, pos);
+        const lines = before.split('\n');
+        const lineIdx = lines.length - 1;
+        const lh = parseFloat(getComputedStyle(els.editor).lineHeight) || (editorFontSize * 1.65);
+        const targetTop = Math.max(0, lineIdx * lh - els.editor.clientHeight / 2 + lh);
+        els.editor.scrollTop = targetTop;
+        syncScroll();
+      }
+
+      function jumpToMatch(idx, focusEditor) {
+        if (findMatches.length === 0) return;
+        findIndex = (idx + findMatches.length) % findMatches.length;
+        const start = findMatches[findIndex];
+        const end = start + els.findInput.value.length;
+        els.findCount.textContent = `${findIndex + 1} / ${findMatches.length}`;
+        renderFindHighlights();
+        scrollEditorToIndex(start);
+        if (focusEditor) {
+          els.editor.focus();
+          els.editor.setSelectionRange(start, end);
+        }
+      }
+
+      function updateFindMatches(autoJump) {
+        const query = els.findInput.value;
+        findMatches = [];
+        findIndex = -1;
+        if (!query || !els.findBar.classList.contains('open')) {
+          els.findCount.textContent = '0 / 0';
+          renderFindHighlights();
+          return;
+        }
+        const src = findCaseSensitive ? els.editor.value : els.editor.value.toLowerCase();
+        const needle = findCaseSensitive ? query : query.toLowerCase();
+        let pos = 0;
+        while ((pos = src.indexOf(needle, pos)) !== -1) {
+          findMatches.push(pos);
+          pos += Math.max(1, needle.length);
+        }
+        if (findMatches.length > 0) {
+          const cur = els.editor.selectionStart || 0;
+          let nearest = findMatches.findIndex(m => m >= cur);
+          if (nearest === -1) nearest = 0;
+          findIndex = nearest;
+          els.findCount.textContent = `${findIndex + 1} / ${findMatches.length}`;
+          renderFindHighlights();
+          if (autoJump) scrollEditorToIndex(findMatches[findIndex]);
+        } else {
+          els.findCount.textContent = '0 / 0';
+          renderFindHighlights();
+        }
+      }
+
+      function openFindBar() {
+        if (els.workspace.dataset.mode === 'preview') {
+          setViewMode(window.innerWidth < 768 ? 'code' : 'split');
+        }
+        els.findBar.classList.add('open');
+        els.btnFind.classList.add('active');
+        const sel = els.editor.value.slice(els.editor.selectionStart, els.editor.selectionEnd);
+        if (sel && !sel.includes('\n') && sel.length <= 80) {
+          els.findInput.value = sel;
+        }
+        els.findInput.focus();
+        els.findInput.select();
+        updateFindMatches(true);
+      }
+
+      function closeFindBar() {
+        els.findBar.classList.remove('open');
+        els.btnFind.classList.remove('active');
+        els.findHighlights.innerHTML = '';
+        els.editor.focus();
+      }
+
+      els.btnFind.addEventListener('click', () => {
+        if (els.findBar.classList.contains('open')) closeFindBar();
+        else openFindBar();
+      });
+
+      els.btnFindClose.addEventListener('click', closeFindBar);
+
+      els.findInput.addEventListener('input', () => updateFindMatches(true));
+      els.findInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          jumpToMatch(e.shiftKey ? findIndex - 1 : findIndex + 1, false);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          closeFindBar();
+        }
+      });
+
+      els.btnFindNext.addEventListener('click', () => jumpToMatch(findIndex + 1, false));
+      els.btnFindPrev.addEventListener('click', () => jumpToMatch(findIndex - 1, false));
+
+      els.btnFindCase.addEventListener('click', () => {
+        findCaseSensitive = !findCaseSensitive;
+        els.btnFindCase.classList.toggle('active', findCaseSensitive);
+        updateFindMatches(true);
+      });
+
+      els.btnReplace.addEventListener('click', () => {
+        if (findMatches.length === 0 || findIndex < 0) return;
+        const start = findMatches[findIndex];
+        const qLen = els.findInput.value.length;
+        const rep = els.replaceInput.value;
+        const val = els.editor.value;
+        els.editor.value = val.slice(0, start) + rep + val.slice(start + qLen);
+        els.editor.setSelectionRange(start, start + rep.length);
+        updateEditorUI();
+        scheduleRun();
+        updateFindMatches(true);
+      });
+
+      els.btnReplaceAll.addEventListener('click', () => {
+        const query = els.findInput.value;
+        if (!query || findMatches.length === 0) return;
+        const rep = els.replaceInput.value;
+        const count = findMatches.length;
+        const val = els.editor.value;
+        let out = '';
+        let last = 0;
+        for (const start of findMatches) {
+          out += val.slice(last, start) + rep;
+          last = start + query.length;
+        }
+        out += val.slice(last);
+        els.editor.value = out;
+        updateEditorUI();
+        scheduleRun();
+        updateFindMatches(false);
+        showToast(`已取代 ${count} 處`);
+      });
+
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (els.pwaModal.classList.contains('open')) {
@@ -2141,6 +2436,13 @@
           } else if (document.body.classList.contains('zen-mode')) {
             exitZenMode();
           }
+          else if (els.findBar.classList.contains('open')) {
+            closeFindBar();
+          }
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          openFindBar();
         }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
           e.preventDefault();
