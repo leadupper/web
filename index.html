@@ -11,8 +11,8 @@
   <meta name="description" content="專業離線單檔 HTML5 / CSS3 / JavaScript 編輯與即時預覽工作室">
   <title>HTML Studio</title>
   <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181b24'/%3E%3Cstop offset='100%25' stop-color='%2309090b'/%3E%3C/linearGradient%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2360a5fa'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)' stroke='%2327272a' stroke-width='2'/%3E%3Cpath d='M24 22L13 32l11 10M40 22l11 10-11 10' fill='none' stroke='url(%23a)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M35 19l-6 26' fill='none' stroke='%23e4e4e7' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link id="apple-touch-icon" rel="apple-touch-icon">
-  <link id="pwa-manifest" rel="manifest">
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="./icon-192.png">
+  <link id="pwa-manifest" rel="manifest" href="./manifest.json">
   <style>
     :root {
       --bg-app: #09090b;
@@ -1281,107 +1281,13 @@
       'use strict';
 
       // ==========================================
-      // 1. 離線 PWA 圖示與 Manifest 生成 (零第三方)
+      // 1. 離線 PWA Service Worker 註冊 (零第三方)
       // ==========================================
-      function renderAppIconPng(size) {
-        const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return '';
-
-        const r = size * 0.22;
-        const bg = ctx.createLinearGradient(0, 0, size, size);
-        bg.addColorStop(0, '#181b24');
-        bg.addColorStop(1, '#09090b');
-
-        ctx.beginPath();
-        ctx.moveTo(r, 0);
-        ctx.lineTo(size - r, 0);
-        ctx.quadraticCurveTo(size, 0, size, r);
-        ctx.lineTo(size, size - r);
-        ctx.quadraticCurveTo(size, size, size - r, size);
-        ctx.lineTo(r, size);
-        ctx.quadraticCurveTo(0, size, 0, size - r);
-        ctx.lineTo(0, r);
-        ctx.quadraticCurveTo(0, 0, r, 0);
-        ctx.closePath();
-        ctx.fillStyle = bg;
-        ctx.fill();
-
-        ctx.lineWidth = Math.max(2, size * 0.025);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
-        ctx.stroke();
-
-        // Subtle top-left highlight
-        const glow = ctx.createRadialGradient(size * 0.28, size * 0.24, 0, size * 0.28, size * 0.24, size * 0.7);
-        glow.addColorStop(0, 'rgba(59, 130, 246, 0.22)');
-        glow.addColorStop(1, 'rgba(59, 130, 246, 0)');
-        ctx.fillStyle = glow;
-        ctx.fill();
-
-        // Draw </> mark
-        const scale = size / 64;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-
-        const accentGrad = ctx.createLinearGradient(0, size * 0.3, size, size * 0.7);
-        accentGrad.addColorStop(0, '#60a5fa');
-        accentGrad.addColorStop(1, '#3b82f6');
-
-        ctx.strokeStyle = accentGrad;
-        ctx.lineWidth = 4.4 * scale;
-        ctx.beginPath();
-        ctx.moveTo(24 * scale, 22 * scale);
-        ctx.lineTo(13 * scale, 32 * scale);
-        ctx.lineTo(24 * scale, 42 * scale);
-        ctx.moveTo(40 * scale, 22 * scale);
-        ctx.lineTo(51 * scale, 32 * scale);
-        ctx.lineTo(40 * scale, 42 * scale);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#f4f4f5';
-        ctx.lineWidth = 3.8 * scale;
-        ctx.beginPath();
-        ctx.moveTo(35 * scale, 19 * scale);
-        ctx.lineTo(29 * scale, 45 * scale);
-        ctx.stroke();
-
-        return canvas.toDataURL('image/png');
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
       }
-
-      function initPWA() {
-        try {
-          const icon180 = renderAppIconPng(180);
-          const icon192 = renderAppIconPng(192);
-          const icon512 = renderAppIconPng(512);
-
-          const appleIcon = document.getElementById('apple-touch-icon');
-          if (appleIcon && icon180) appleIcon.href = icon180;
-
-          const manifestObj = {
-            name: 'HTML Studio',
-            short_name: 'HTML Studio',
-            description: '離線單檔 HTML5 / CSS3 / JS 編輯與預覽工作室',
-            start_url: window.location.href,
-            display: 'standalone',
-            background_color: '#09090b',
-            theme_color: '#09090b',
-            orientation: 'any',
-            icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-            ]
-          };
-
-          const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(blob);
-          const manifestEl = document.getElementById('pwa-manifest');
-          if (manifestEl) manifestEl.href = manifestUrl;
-        } catch (e) {}
-      }
-
-      initPWA();
 
       // ==========================================
       // 2. 內建專業離線範本 (零外部依賴)
